@@ -50,11 +50,37 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
   background:#fff;border:3px solid var(--acc);cursor:pointer}
 #moodText{margin:16px 0 0;font-size:18px;min-height:56px}
 #moodLabel{font-weight:700;color:var(--acc)}
-.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
-.tl div{position:relative;margin-bottom:22px}
-.tl div:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;
-  background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
-.tl b{color:var(--acc)}
+
+/* ---- дерево хронологии ---- */
+.tree{position:relative;padding:10px 0}
+.trunk{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%) scaleY(0);
+  transform-origin:top;background:linear-gradient(180deg,var(--acc),var(--acc2));
+  transition:transform 2.4s cubic-bezier(.2,.7,.2,1);border-radius:99px}
+.tree.grow .trunk{transform:translateX(-50%) scaleY(1)}
+.node{position:relative;width:50%;padding:0 34px 34px;opacity:0;transform:translateY(18px);
+  transition:opacity .6s,transform .6s}
+.node.in{opacity:1;transform:none}
+.node:nth-child(odd){left:0;text-align:right}
+.node:nth-child(even){left:50%;text-align:left}
+.node .dot{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent);transition:transform .25s}
+.node:nth-child(odd) .dot{right:-7px}
+.node:nth-child(even) .dot{left:-7px}
+.node:hover .dot{transform:scale(1.5)}
+.node .stem{position:absolute;top:12px;height:2px;background:var(--line);width:34px}
+.node:nth-child(odd) .stem{right:0}
+.node:nth-child(even) .stem{left:0}
+.node .box{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;max-width:420px;text-align:left;transition:border-color .25s,transform .25s}
+.node:hover .box{border-color:var(--acc);transform:translateY(-3px)}
+.node .year{font-weight:700;color:var(--acc);font-size:14px;letter-spacing:.5px}
+@media(max-width:760px){
+  .trunk{left:12px}
+  .node{width:100%;left:0!important;text-align:left;padding:0 0 28px 42px}
+  .node:nth-child(odd) .dot,.node:nth-child(even) .dot{left:5px;right:auto}
+  .node:nth-child(odd) .stem,.node:nth-child(even) .stem{left:12px;right:auto;width:30px}
+}
+
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;
   padding:8px 16px;cursor:pointer;font-size:14px}
@@ -133,15 +159,23 @@ footer li{margin-bottom:6px}
 
 <section id="history"><div class="wrap">
   <h2>Как ИИ дошёл до школьного портфеля</h2>
-  <p class="sub">От мысленного эксперимента до дела в суде — за 75 лет.</p>
-  <div class="tl">
-    <div><b>1950.</b> Алан Тьюринг, «Вычислительные машины и интеллект»: может ли машина мыслить?</div>
-    <div><b>1956.</b> Летняя школа в Дартмутском колледже — здесь термин «искусственный интеллект» закрепился.</div>
-    <div><b>2017.</b> «Attention Is All You Need»: архитектура трансформер и механизм внимания, на котором стоят все современные модели.</div>
-    <div><b>30 ноября 2022.</b> OpenAI выпускает ChatGPT — генеративная модель становится массовой и умеет отвечать в форме диалога.</div>
-    <div><b>Февраль 2024.</b> Дело Moffatt v. Air Canada: чат-бот пообещал тариф, которого не было в правилах, и трибунал обязал компанию выплатить 812,02 канадского доллара. Организация, пустившая ИИ к клиенту, отвечает за его слова.</div>
-    <div><b>Июнь 2025.</b> Препринт MIT Media Lab «Your Brain on ChatGPT»: ЭЭГ 54 участников, наименьшая связность зон мозга и худшее запоминание собственных текстов — «когнитивный долг».</div>
-    <div><b>2025–2026.</b> ИИ из эксперимента переходит в повседневность: 53% школьников России регулярно пользуются нейросетями для учёбы.</div>
+  <p class="sub">Всё выросло из одного вопроса: может ли машина мыслить? Ствол — этот вопрос, ветки — то, что из него выросло за 75 лет.</p>
+  <div class="tree" id="tree">
+    <div class="trunk"></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">1950 · корень</div>Алан Тьюринг, «Вычислительные машины и интеллект»: может ли машина мыслить?</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">1956</div>Летняя школа в Дартмутском колледже — здесь термин «искусственный интеллект» закрепился.</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">2017</div>«Attention Is All You Need»: архитектура трансформер и механизм внимания, на котором стоят все современные модели.</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">30 ноября 2022</div>OpenAI выпускает ChatGPT — генеративная модель становится массовой и умеет отвечать в форме диалога.</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">Февраль 2024</div>Дело Moffatt v. Air Canada: чат-бот пообещал тариф, которого не было в правилах, и трибунал обязал компанию выплатить 812,02 канадского доллара. Организация, пустившая ИИ к клиенту, отвечает за его слова.</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">Июнь 2025</div>Препринт MIT Media Lab «Your Brain on ChatGPT»: ЭЭГ 54 участников, наименьшая связность зон мозга и худшее запоминание собственных текстов — «когнитивный долг».</div></div>
+    <div class="node"><span class="stem"></span><span class="dot"></span>
+      <div class="box"><div class="year">2025–2026</div>ИИ из эксперимента переходит в повседневность: 53% школьников России регулярно пользуются нейросетями для учёбы.</div></div>
   </div>
 </div></section>
 
@@ -166,8 +200,8 @@ footer li{margin-bottom:6px}
     <textarea id="txt" placeholder="Вставьте абзац сочинения или ответа…"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="main" id="run" type="button">Проанализировать</button>
-      <button class="ghost" id="demo" type="button">Показать пример ИИ-текста</button>
-      <button class="ghost" id="demo2" type="button">Показать пример живого текста</button>
+      <button class="ghost" id="demo" type="button">Пример: текст ИИ</button>
+      <button class="ghost" id="demo2" type="button">Пример: живой текст</button>
     </div>
     <div id="verdict"></div>
     <div id="marked" style="margin-top:16px;padding:14px;border:1px dashed var(--line);border-radius:12px;display:none"></div>
@@ -225,7 +259,7 @@ footer li{margin-bottom:6px}
 <script>
 document.getElementById('theme').onclick=function(){document.body.classList.toggle('light');};
 
-/* ползунок настроений: 0 = настороженность, 100 = оптимизм */
+/* ползунок: 0 = настороженность, 100 = оптимизм */
 var moods=[
  ["Риски","ИИ — источник галлюцинаций и когнитивного долга. Он уверенно ошибается, а ученик перестаёт думать сам. Родители правы: домашка руками нейросети — это подмена усилия."],
  ["Скорее риски","Модель не хранит факты, а предсказывает вероятное продолжение. Поэтому её ответы надо проверять, а самостоятельную работу лучше не отдавать на откуп."],
@@ -329,11 +363,11 @@ function countUp(root){
   if(!txt) return;
 
   document.getElementById('demo').onclick=function(){
-    txt.value="В современном мире искусственный интеллект является одним из наиболее важных инструментов, которые представляют собой широкий спектр возможностей для обучения. Стоит отметить, что таким образом нейросети играют важную роль в образовательном процессе. Однако следует учитывать, что подводя итог, нельзя не заметить, что данный комплексный подход требует внимания.";
+    txt.value="Конечно, стоит отметить, что модель является моделью, которая хранит модель, и модель хранит не базу фактов, а статистические регулярности языка, и поэтому модель является вероятным продолжением, а не фактом, и модель не является учителем. Безусловно, модель хранит модель, и модель является моделью, которая хранит модель, и поэтому модель требует модели, и модель не является фактом, а является вероятным продолжением. Натурально, таким образом, модель является моделью, и модель хранит модель, и поэтому модель не является фактом, а является вероятным продолжением, и модель требует внимания, и модель не является учителем.";
     run();
   };
   document.getElementById('demo2').onclick=function(){
-    txt.value="Я сел за домашку в семь, а к восьми уже понял тему — но не потому, что нейросеть за меня написала. Я попросил её объяснить теорему Пифагора через площади, а потом сам пересчитал на бумаге три примера. Один раз она мне соврала: выдумала книгу 1998 года, которой нет. Пришлось искать вручную.";
+    txt.value="Я сел за домашку в семь, а к восьми понял тему — но не потому, что нейросеть написала за меня. Я попросил объяснить теорему Пифафора через площади, а потом сам пересчитал три примера на бумаге. Один раз она соврала: выдумала книгу 1998 года, которой нет. Пришлось искать вручную.";
     run();
   };
   document.getElementById('run').onclick=run;
@@ -353,28 +387,22 @@ function countUp(root){
     var fill=FILLERS.filter(function(c){return t.indexOf(c)>-1;});
     var hasDigit=/[0-9]/.test(t);
 
-    /* измерения: значение 0–100, порог, подписи */
     var M=[
       {name:"Канцелярские клише", val:clamp(hits.length/Math.max(1,n)*400), thr:35,
        show:hits.length+' шт. ('+(hits.length/Math.max(1,n)*100).toFixed(1)+' на 100 слов)',
-       why:"модель склоняется к часто встречающимся оборотам",
-       hit:hits.length>0, pts:hits.length>0?18:0},
+       why:"модель склоняется к часто встречающимся оборотам", hit:hits.length>0, pts:hits.length>0?18:0},
       {name:"Длина предложений", val:clamp(avg/30*100), thr:73,
        show:'в среднем '+avg.toFixed(1)+' слов',
-       why:"ИИ пишет монотонно и длинно; порог — 22 слова",
-       hit:avg>22, pts:avg>22?20:0},
-      {name:"Разнообразие словаря", val:clamp(uniq*100), thr:45, invert:true,
+       why:"ИИ пишет монотонно и длинно; порог — 22 слова", hit:avg>22, pts:avg>22?20:0},
+      {name:"Разнообразие словаря", val:clamp(uniq*100), thr:45,
        show:Math.round(uniq*100)+'% уникальных слов',
-       why:"у живого текста словарь богаче; порог — 45%",
-       hit:uniq<0.45, pts:uniq<0.45?15:0},
+       why:"у живого текста словарь богаче; порог — 45%", hit:uniq<0.45, pts:uniq<0.45?15:0},
       {name:"Уверенные вводные", val:clamp(fill.length/Math.max(1,n)*800), thr:40,
        show:fill.length?fill.join(', '):'нет',
-       why:"тон уверенности одинаков для факта и для выдумки",
-       hit:fill.length>0, pts:fill.length>0?10:0},
-      {name:"Конкретика: цифры и примеры", val:hasDigit?0:100, thr:50, invert:true,
+       why:"тон уверенности одинаков для факта и для выдумки", hit:fill.length>0, pts:fill.length>0?10:0},
+      {name:"Конкретика: цифры и примеры", val:hasDigit?0:100, thr:50,
        show:hasDigit?'цифры есть':'ни одной цифры',
-       why:"галлюцинации редко содержат проверяемые данные",
-       hit:(!hasDigit&&n>60), pts:(!hasDigit&&n>60)?10:0}
+       why:"галлюцинации редко содержат проверяемые данные", hit:(!hasDigit&&n>60), pts:(!hasDigit&&n>60)?10:0}
     ];
 
     var score=0; M.forEach(function(m){score+=m.pts;});
@@ -407,6 +435,20 @@ function countUp(root){
 
 <!-- ================= ЖИВОСТЬ ================= -->
 <script>
+/* дерево хронологии */
+(function(){
+  var tree=document.getElementById('tree'); if(!tree) return;
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ tree.classList.add('grow'); } });
+  },{threshold:.05});
+  io.observe(tree);
+  var nodes=tree.querySelectorAll('.node');
+  var io2=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io2.unobserve(x.target); } });
+  },{threshold:.2});
+  nodes.forEach(function(nd,i){ nd.style.transitionDelay=(i*0.12)+'s'; io2.observe(nd); });
+})();
+
 (function(){
   var h=document.getElementById('hero'); if(!h) return;
   var t=h.textContent; h.textContent='';
@@ -443,7 +485,7 @@ function countUp(root){
 })();
 
 (function(){
-  document.querySelectorAll('section .wrap > *, .card, .tool, .tl div').forEach(function(e){e.classList.add('rv');});
+  document.querySelectorAll('section .wrap > *:not(.tree), .card, .tool').forEach(function(e){e.classList.add('rv');});
   var io=new IntersectionObserver(function(en){
     en.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('in'); });
   },{threshold:.1});
