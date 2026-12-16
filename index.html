@@ -19,12 +19,12 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);
   font:16px/1.65 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;transition:background .4s,color .4s}
 a{color:var(--acc)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;width:100%}
 section{padding:70px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
 h3{margin:0 0 6px;font-size:19px}
 .sub{color:var(--dim);margin:0 0 34px;max-width:760px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;min-width:0}
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
@@ -78,11 +78,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .tool .more{display:none;margin-top:10px;font-size:14px;color:var(--dim);border-top:1px dashed var(--line);padding-top:10px}
 .tool.open .more{display:block}
 /* ---- тест ---- */
+#quiz{width:100%;min-width:0}
 .qhead{font-size:13px;color:var(--dim);margin-bottom:6px}
-.q{display:none}
+.q{display:none;width:100%}
 .q.on{display:block}
-.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px;width:100%}
-.opts button{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;
+.opts{display:flex!important;flex-direction:column!important;gap:10px;margin-top:16px;width:100%!important}
+.opts button{display:block!important;width:100%!important;max-width:100%!important;text-align:left!important;
+  white-space:normal!important;overflow-wrap:anywhere;word-break:normal;
   background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;
   padding:13px 16px;cursor:pointer;font:inherit;font-size:15px;line-height:1.4}
 .opts button:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg2))}
@@ -368,11 +370,19 @@ function countUp(root){
       prog=document.getElementById('prog'), pw=document.getElementById('progwrap');
   if(!quiz) return;
 
+  var BTN='display:block;width:100%;max-width:100%;text-align:left;white-space:normal;'+
+          'overflow-wrap:anywhere;box-sizing:border-box;background:var(--bg2);'+
+          'border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 16px;'+
+          'cursor:pointer;font:inherit;font-size:15px;line-height:1.4;margin:0';
+
   function render(){
     var q=Q[qi];
-    var html='<div class="qhead">Вопрос '+(qi+1)+' из '+Q.length+' · выберите один вариант</div>'+
-      '<h3>'+q[0]+'</h3><div class="opts">';
-    for(var j=0;j<q[1].length;j++){ html+='<button type="button" data-j="'+j+'">'+q[1][j]+'</button>'; }
+    var html='<div class="qhead">Вопрос '+(qi+1)+' из '+Q.length+' · выберите один вариант, который про вас</div>'+
+      '<h3>'+q[0]+'</h3>'+
+      '<div class="opts" style="display:block;width:100%">';
+    for(var j=0;j<q[1].length;j++){
+      html+='<button type="button" data-j="'+j+'" style="'+BTN+'">'+q[1][j]+'</button>';
+    }
     html+='</div>';
     quiz.innerHTML=html;
   }
