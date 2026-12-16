@@ -51,35 +51,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 #moodText{margin:16px 0 0;font-size:18px;min-height:56px}
 #moodLabel{font-weight:700;color:var(--acc)}
 
-/* ---- дерево хронологии ---- */
-.tree{position:relative;padding:10px 0}
-.trunk{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%) scaleY(0);
-  transform-origin:top;background:linear-gradient(180deg,var(--acc),var(--acc2));
-  transition:transform 2.4s cubic-bezier(.2,.7,.2,1);border-radius:99px}
-.tree.grow .trunk{transform:translateX(-50%) scaleY(1)}
-.node{position:relative;width:50%;padding:0 34px 34px;opacity:0;transform:translateY(18px);
-  transition:opacity .6s,transform .6s}
-.node.in{opacity:1;transform:none}
-.node:nth-child(odd){left:0;text-align:right}
-.node:nth-child(even){left:50%;text-align:left}
-.node .dot{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc);
-  box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent);transition:transform .25s}
-.node:nth-child(odd) .dot{right:-7px}
-.node:nth-child(even) .dot{left:-7px}
-.node:hover .dot{transform:scale(1.5)}
-.node .stem{position:absolute;top:12px;height:2px;background:var(--line);width:34px}
-.node:nth-child(odd) .stem{right:0}
-.node:nth-child(even) .stem{left:0}
-.node .box{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:14px 16px;max-width:420px;text-align:left;transition:border-color .25s,transform .25s}
-.node:hover .box{border-color:var(--acc);transform:translateY(-3px)}
-.node .year{font-weight:700;color:var(--acc);font-size:14px;letter-spacing:.5px}
-@media(max-width:760px){
-  .trunk{left:12px}
-  .node{width:100%;left:0!important;text-align:left;padding:0 0 28px 42px}
-  .node:nth-child(odd) .dot,.node:nth-child(even) .dot{left:5px;right:auto}
-  .node:nth-child(odd) .stem,.node:nth-child(even) .stem{left:12px;right:auto;width:30px}
-}
+/* ---- хронология: ствол + анимация ---- */
+.tl{position:relative;border-left:2px solid var(--line);margin-left:8px;padding-left:26px}
+.tl .grow{position:absolute;left:-2px;top:0;width:2px;height:100%;
+  background:linear-gradient(180deg,var(--acc),var(--acc2));
+  transform:scaleY(0);transform-origin:top;transition:transform 2.2s cubic-bezier(.25,.7,.2,1);border-radius:99px}
+.tl.grow .grow{transform:scaleY(1)}
+.tl .it{position:relative;margin-bottom:24px;opacity:0;transform:translateX(-16px);
+  transition:opacity .6s ease,transform .6s ease}
+.tl .it.in{opacity:1;transform:none}
+.tl .it:before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);
+  transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.tl .it.in:before{transform:scale(1)}
+.tl b{color:var(--acc)}
 
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .tabs button{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;
@@ -159,23 +144,15 @@ footer li{margin-bottom:6px}
 
 <section id="history"><div class="wrap">
   <h2>Как ИИ дошёл до школьного портфеля</h2>
-  <p class="sub">Всё выросло из одного вопроса: может ли машина мыслить? Ствол — этот вопрос, ветки — то, что из него выросло за 75 лет.</p>
-  <div class="tree" id="tree">
-    <div class="trunk"></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">1950 · корень</div>Алан Тьюринг, «Вычислительные машины и интеллект»: может ли машина мыслить?</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">1956</div>Летняя школа в Дартмутском колледже — здесь термин «искусственный интеллект» закрепился.</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">2017</div>«Attention Is All You Need»: архитектура трансформер и механизм внимания, на котором стоят все современные модели.</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">30 ноября 2022</div>OpenAI выпускает ChatGPT — генеративная модель становится массовой и умеет отвечать в форме диалога.</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">Февраль 2024</div>Дело Moffatt v. Air Canada: чат-бот пообещал тариф, которого не было в правилах, и трибунал обязал компанию выплатить 812,02 канадского доллара. Организация, пустившая ИИ к клиенту, отвечает за его слова.</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">Июнь 2025</div>Препринт MIT Media Lab «Your Brain on ChatGPT»: ЭЭГ 54 участников, наименьшая связность зон мозга и худшее запоминание собственных текстов — «когнитивный долг».</div></div>
-    <div class="node"><span class="stem"></span><span class="dot"></span>
-      <div class="box"><div class="year">2025–2026</div>ИИ из эксперимента переходит в повседневность: 53% школьников России регулярно пользуются нейросетями для учёбы.</div></div>
+  <p class="sub">Всё выросло из одного вопроса: может ли машина мыслить? Линия растёт вместе с прокруткой — события появляются по порядку.</p>
+  <div class="tl" id="tl"><span class="grow"></span>
+    <div class="it"><b>1950.</b> Алан Тьюринг, «Вычислительные машины и интеллект»: может ли машина мыслить?</div>
+    <div class="it"><b>1956.</b> Летняя школа в Дартмутском колледже — здесь термин «искусственный интеллект» закрепился.</div>
+    <div class="it"><b>2017.</b> «Attention Is All You Need»: архитектура трансформер и механизм внимания, на котором стоят все современные модели.</div>
+    <div class="it"><b>30 ноября 2022.</b> OpenAI выпускает ChatGPT — генеративная модель становится массовой и умеет отвечать в форме диалога.</div>
+    <div class="it"><b>Февраль 2024.</b> Дело Moffatt v. Air Canada: чат-бот пообещал тариф, которого не было в правилах, и трибунал обязал компанию выплатить 812,02 канадского доллара. Организация, пустившая ИИ к клиенту, отвечает за его слова.</div>
+    <div class="it"><b>Июнь 2025.</b> Препринт MIT Media Lab «Your Brain on ChatGPT»: ЭЭГ 54 участников, наименьшая связность зон мозга и худшее запоминание собственных текстов — «когнитивный долг».</div>
+    <div class="it"><b>2025–2026.</b> ИИ из эксперимента переходит в повседневность: 53% школьников России регулярно пользуются нейросетями для учёбы.</div>
   </div>
 </div></section>
 
@@ -195,7 +172,7 @@ footer li{margin-bottom:6px}
 
 <section id="detect"><div class="wrap">
   <h2>Детектор «похоже на ИИ»</h2>
-  <p class="sub">Вставьте текст — и посмотрите пять измерений. Белая черта на каждой полоске — порог, за которым признак считается выраженным. Чем дальше полоса вправо, тем «машиннее» текст.</p>
+  <p class="sub">Вставьте текст — и посмотрите пять измерений. Белая черта на полоске — порог, за которым признак считается выраженным. В разборе ниже подсвечены два типа маркеров: <b style="color:var(--acc2)">канцелярские клише</b> и <b style="color:var(--warn)">уверенные вводные</b>.</p>
   <div class="card">
     <textarea id="txt" placeholder="Вставьте абзац сочинения или ответа…"></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -351,6 +328,22 @@ function countUp(root){
 }
 </script>
 
+<!-- ================= ХРОНОЛОГИЯ ================= -->
+<script>
+(function(){
+  var tl=document.getElementById('tl'); if(!tl) return;
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting) tl.classList.add('grow'); });
+  },{threshold:.05});
+  io.observe(tl);
+  var items=tl.querySelectorAll('.it');
+  var io2=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io2.unobserve(x.target); } });
+  },{threshold:.25});
+  items.forEach(function(it,i){ it.style.transitionDelay=(i*0.18)+'s'; io2.observe(it); });
+})();
+</script>
+
 <!-- ================= ДЕТЕКТОР ================= -->
 <script>
 (function(){
@@ -363,7 +356,7 @@ function countUp(root){
   if(!txt) return;
 
   document.getElementById('demo').onclick=function(){
-    txt.value="Конечно, стоит отметить, что модель является моделью, которая хранит модель, и модель хранит не базу фактов, а статистические регулярности языка, и поэтому модель является вероятным продолжением, а не фактом, и модель не является учителем. Безусловно, модель хранит модель, и модель является моделью, которая хранит модель, и поэтому модель требует модели, и модель не является фактом, а является вероятным продолжением. Натурально, таким образом, модель является моделью, и модель хранит модель, и поэтому модель не является фактом, а является вероятным продолжением, и модель требует внимания, и модель не является учителем.";
+    txt.value="Конечно, в современном мире искусственный интеллект является инструментом, который представляет собой широкий спектр возможностей для обучения, и этот инструмент требует внимания, и этот инструмент является важным. Стоит отметить, что таким образом нейросети играют важную роль, однако следует отметить, что данный инструмент требует внимания, и данный инструмент является важным. Безусловно, разумеется, модель не является учителем, а представляет собой вероятное продолжение, и модель требует внимания, и модель является моделью, которая требует внимания, и модель требует внимания.";
     run();
   };
   document.getElementById('demo2').onclick=function(){
@@ -394,9 +387,9 @@ function countUp(root){
       {name:"Длина предложений", val:clamp(avg/30*100), thr:73,
        show:'в среднем '+avg.toFixed(1)+' слов',
        why:"ИИ пишет монотонно и длинно; порог — 22 слова", hit:avg>22, pts:avg>22?20:0},
-      {name:"Разнообразие словаря", val:clamp(uniq*100), thr:45,
+      {name:"Разнообразие словаря", val:clamp(uniq*100), thr:60,
        show:Math.round(uniq*100)+'% уникальных слов',
-       why:"у живого текста словарь богаче; порог — 45%", hit:uniq<0.45, pts:uniq<0.45?15:0},
+       why:"у живого текста словарь богаче; порог — 60%", hit:uniq<0.60, pts:uniq<0.60?15:0},
       {name:"Уверенные вводные", val:clamp(fill.length/Math.max(1,n)*800), thr:40,
        show:fill.length?fill.join(', '):'нет',
        why:"тон уверенности одинаков для факта и для выдумки", hit:fill.length>0, pts:fill.length>0?10:0},
@@ -425,30 +418,23 @@ function countUp(root){
     var marked=raw;
     hits.forEach(function(c){
       marked=marked.replace(new RegExp(c,'gi'),
-        '<mark style="background:color-mix(in srgb,var(--acc2) 35%,transparent);border-radius:4px">'+c+'</mark>');
+        '<mark style="background:color-mix(in srgb,var(--acc2) 35%,transparent);border-radius:4px;padding:0 2px">'+c+'</mark>');
+    });
+    fill.forEach(function(c){
+      marked=marked.replace(new RegExp(c,'gi'),
+        '<mark style="background:color-mix(in srgb,var(--warn) 35%,transparent);border-radius:4px;padding:0 2px">'+c+'</mark>');
     });
     mk.style.display='block';
-    mk.innerHTML='<b style="font-size:13px;color:var(--dim)">Подсветка найденных клише:</b><p style="margin:8px 0 0">'+marked+'</p>';
+    mk.innerHTML='<b style="font-size:13px;color:var(--dim)">Подсветка маркеров: </b>'+
+      '<span class="pill" style="border-color:var(--acc2);color:var(--acc2)">клише — '+hits.length+'</span>'+
+      '<span class="pill" style="border-color:var(--warn);color:var(--warn)">вводные — '+fill.length+'</span>'+
+      '<p style="margin:10px 0 0">'+marked+'</p>';
   }
 })();
 </script>
 
 <!-- ================= ЖИВОСТЬ ================= -->
 <script>
-/* дерево хронологии */
-(function(){
-  var tree=document.getElementById('tree'); if(!tree) return;
-  var io=new IntersectionObserver(function(en){
-    en.forEach(function(x){ if(x.isIntersecting){ tree.classList.add('grow'); } });
-  },{threshold:.05});
-  io.observe(tree);
-  var nodes=tree.querySelectorAll('.node');
-  var io2=new IntersectionObserver(function(en){
-    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io2.unobserve(x.target); } });
-  },{threshold:.2});
-  nodes.forEach(function(nd,i){ nd.style.transitionDelay=(i*0.12)+'s'; io2.observe(nd); });
-})();
-
 (function(){
   var h=document.getElementById('hero'); if(!h) return;
   var t=h.textContent; h.textContent='';
@@ -485,7 +471,7 @@ function countUp(root){
 })();
 
 (function(){
-  document.querySelectorAll('section .wrap > *:not(.tree), .card, .tool').forEach(function(e){e.classList.add('rv');});
+  document.querySelectorAll('section .wrap > *:not(.tl), .card, .tool').forEach(function(e){e.classList.add('rv');});
   var io=new IntersectionObserver(function(en){
     en.forEach(function(x){ if(x.isIntersecting) x.target.classList.add('in'); });
   },{threshold:.1});
