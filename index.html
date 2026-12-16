@@ -24,7 +24,7 @@ section{padding:70px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(24px,4vw,34px);margin:0 0 8px}
 h3{margin:0 0 6px;font-size:19px}
 .sub{color:var(--dim);margin:0 0 34px;max-width:760px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
 nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
@@ -60,7 +60,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
   padding:8px 16px;cursor:pointer;font-size:14px}
 .tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .bar{margin-bottom:16px}
-.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;gap:10px;flex-wrap:wrap}
 .bar .lab i{color:var(--dim);font-style:normal}
 .track{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
 .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));
@@ -77,15 +77,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .meter .f{height:100%;border-radius:99px}
 .tool .more{display:none;margin-top:10px;font-size:14px;color:var(--dim);border-top:1px dashed var(--line);padding-top:10px}
 .tool.open .more{display:block}
-.q{display:none}.q.on{display:block}
-.opts{display:grid;gap:10px;margin-top:14px}
-.opts button{text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
-.opts button:hover{border-color:var(--acc)}
+/* ---- тест ---- */
+.qhead{font-size:13px;color:var(--dim);margin-bottom:6px}
+.q{display:none}
+.q.on{display:block}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px;width:100%}
+.opts button{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;
+  background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;
+  padding:13px 16px;cursor:pointer;font:inherit;font-size:15px;line-height:1.4}
+.opts button:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg2))}
 .prog{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:20px;border:1px solid var(--line)}
 .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 #result{display:none}
 #result b{font-size:30px;color:var(--acc)}
+/* ---- детектор ---- */
 textarea{width:100%;min-height:130px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
   color:var(--txt);padding:14px;font:inherit;resize:vertical}
 button.main{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 22px;
@@ -128,7 +133,7 @@ footer li{margin-bottom:6px}
     <a href="#history">Хронология</a><a href="#data">Данные</a><a href="#tools">Инструменты</a>
     <a href="#test">Тест</a><a href="#detect">Детектор</a><a href="#rules">Правила</a>
   </div>
-  <button class="tbtn" id="theme">☀ / ☾</button>
+  <button class="tbtn" id="theme" type="button">☀ / ☾</button>
 </div></nav>
 
 <header><div class="wrap">
@@ -177,7 +182,7 @@ footer li{margin-bottom:6px}
 
 <section id="test"><div class="wrap">
   <h2>Тест: насколько вы зависим от ИИ?</h2>
-  <p class="sub">12 вопросов. По итогам — ваш профиль и рекомендация.</p>
+  <p class="sub">12 вопросов. В каждом выберите один вариант, который про вас. По итогам — ваш профиль и рекомендация.</p>
   <div class="card">
     <div class="prog" id="progwrap"><i id="prog" style="width:0"></i></div>
     <div id="quiz"><p style="color:var(--dim)">Загрузка вопросов…</p></div>
@@ -250,10 +255,8 @@ footer li{margin-bottom:6px}
 
 <!-- ================= ОСНОВНОЙ СКРИПТ ================= -->
 <script>
-/* тема */
 document.getElementById('theme').onclick=function(){document.body.classList.toggle('light');};
 
-/* ползунок настроений */
 var moods=[
  ["Риски","ИИ — источник галлюцинаций и когнитивного долга. Он уверенно ошибается, а ученик перестаёт думать сам. Родители правы: домашка руками нейросети — это подмена усилия."],
  ["Скорее риски","Модель не хранит факты, а предсказывает вероятное продолжение. Поэтому её ответы надо проверять, а самостоятельную работу лучше не отдавать на откуп."],
@@ -268,7 +271,6 @@ function setMood(){
 }
 mood.oninput=setMood; setMood();
 
-/* графики */
 var DATA={
  "Школьники (Россия)":[["Регулярно используют ИИ для учёбы",53,"Институт воспитания, 2025"],["Используют в учёбе (другой замер)",60,"Anketolog.ru, 2025"],["Обращаются при затруднениях",59,"Фоксфорд / Ipsos"],["Считают обучение ИИ-грамотности актуальным",62,"Фоксфорд / Ipsos"],["Видят риск: ИИ ошибается",20,"Фоксфорд / Ipsos"],["Видят риск: падает самостоятельность",18,"Фоксфорд / Ipsos"]],
  "Родители (Россия)":[["Одобряют ИИ для поиска информации",83,"ВЦИОМ, окт. 2025"],["Одобряют для творчества",74,"ВЦИОМ, окт. 2025"],["Готовы к домашке с ИИ",38,"ВЦИОМ, окт. 2025"],["То же, если сами пользуются ИИ",43,"ВЦИОМ, окт. 2025"],["За ИИ-помощника учителя в школе",61,"ВЦИОМ, окт. 2025"]],
@@ -299,7 +301,6 @@ function draw(k){
 }
 draw(Object.keys(DATA)[0]);
 
-/* инструменты */
 var TOOLS=[
  ["ChatGPT","Языковой чат-бот",27,80,70,"Универсальный помощник: объясняет темы, генерирует задачи, правит текст. 27% россиян — самый популярный ИИ. Подвох: уверенные выдуманные цитаты и «замороженные» знания."],
  ["YandexGPT (Алиса AI)","Языковой чат-бот",23,75,65,"23% пользователей. Хорош для русского языка и школьных формулировок, встроен в привычную среду."],
@@ -331,7 +332,6 @@ document.querySelectorAll('.tool').forEach(function(c){
   c.addEventListener('mouseleave',function(){c.style.transform='';});
 });
 
-/* счётчики в графиках */
 function countUp(root){
   root.querySelectorAll('.bar .lab i').forEach(function(lab){
     var m=lab.textContent.match(/^(\d+)%/); if(!m) return;
@@ -352,14 +352,14 @@ function countUp(root){
   var Q=[
    ["Что делаешь, если задача не идёт?","Сначала пробую сам 10 минут","Спрашиваю у ИИ сразу","Пишу учителю или однокласснику"],
    ["Как получаешь ответ от ИИ?","Проверяю по учебнику","Читаю и верю","Копирую как есть"],
-   ["Сколько раз в день открываешь нейросеть?","1–2","5–10","Больше 10"],
-   ["Текст от ИИ ты…","Переписываешь своими словами","Правлю слегка","Сдаю как есть"],
-   ["Знаешь ли, что такое галлюцинация модели?","Да","Слышал","Нет"],
+   ["Сколько раз в день открываешь нейросеть?","1–2 раза","5–10 раз","Больше 10 раз"],
+   ["Что ты делаешь с текстом, который дал ИИ?","Переписываю своими словами","Правлю слегка","Сдаю как есть"],
+   ["Знаешь ли ты, что такое галлюцинация модели?","Да","Слышал","Нет"],
    ["Проверял ли ты факт, который дал ИИ?","Да, регулярно","Иногда","Никогда"],
    ["Приём «объясни теорему Пифафора для первоклассника»?","Пользуюсь им","Знаю, но не пробовал","Не понял"],
    ["Можно ли доверять арифметике ИИ?","Нет, пересчитываю","Не знаю","Да, он же компьютер"],
-   ["Как готовишься с ИИ?","Генерирую задачи и решаяю сам","Читаю готовые решения","Просто читаю объяснения"],
-   ["Что такое когнитивный долг?","Да, из исследования MIT","Примерно","Нет"],
+   ["Как ты готовишься с помощью ИИ?","Генерирую задачи и решаяю сам","Читаю готовые решения","Просто читаю объяснения"],
+   ["Что такое когнитивный долг?","Да, из исследования MIT","Примерно знаю","Нет"],
    ["Сдашь ли работу, которую целиком написал ИИ?","Нет","Возможно","Да, если оценка неважна"],
    ["Что для тебя ИИ?","Инструмент и репетитор","Второе «я»","Враг обучения"]
   ];
@@ -367,20 +367,24 @@ function countUp(root){
   var quiz=document.getElementById('quiz'), res=document.getElementById('result'),
       prog=document.getElementById('prog'), pw=document.getElementById('progwrap');
   if(!quiz) return;
-  var html='';
-  for(var i=0;i<Q.length;i++){
-    html+='<div class="q'+(i===0?' on':'')+'" data-q="'+i+'"><h3>'+(i+1)+'. '+Q[i][0]+'</h3><div class="opts">';
-    for(var j=0;j<Q[i][1].length;j++){ html+='<button type="button" data-j="'+j+'">'+Q[i][1][j]+'</button>'; }
-    html+='</div></div>';
+
+  function render(){
+    var q=Q[qi];
+    var html='<div class="qhead">Вопрос '+(qi+1)+' из '+Q.length+' · выберите один вариант</div>'+
+      '<h3>'+q[0]+'</h3><div class="opts">';
+    for(var j=0;j<q[1].length;j++){ html+='<button type="button" data-j="'+j+'">'+q[1][j]+'</button>'; }
+    html+='</div>';
+    quiz.innerHTML=html;
   }
-  quiz.innerHTML=html;
+  render();
+
   quiz.addEventListener('click',function(e){
     var b=e.target.closest('button[data-j]'); if(!b) return;
     score+=SC[+b.dataset.j];
-    var cur=quiz.querySelector('.q.on'); if(cur) cur.classList.remove('on');
     qi++; prog.style.width=(qi/Q.length*100)+'%';
-    if(qi<Q.length){ quiz.querySelectorAll('.q')[qi].classList.add('on'); } else { finish(); }
+    if(qi<Q.length){ render(); } else { finish(); }
   });
+
   function finish(){
     quiz.style.display='none'; pw.style.display='none';
     var p=Math.round(score/(Q.length*2)*100), t, r;
@@ -417,30 +421,41 @@ function countUp(root){
     run();
   };
   document.getElementById('run').onclick=run;
+
+  function num(v){ v=Number(v); return isFinite(v)?v:0; }
+
   function run(){
     var raw=txt.value.trim(), t=raw.toLowerCase();
     if(!t){ out.style.display='block'; out.innerHTML='<span class="pill">Сначала вставьте текст</span>'; mk.style.display='none'; return; }
-    var words=t.split(/\s+/).filter(Boolean),
-        sent=t.split(/[.!?]+/).filter(function(s){return s.trim().length>3;}),
-        avg=sent.length?words.length/sent.length:0,
-        uniq=new Set(words).size/Math.max(1,words.length),
-        hits=CLISHES.filter(function(c){return t.indexOf(c)>-1;}),
-        found=[], score=0;
-    if(hits.length){score+=hits.length*18;found.push([0,'Клише: '+hits.join(', ')]);}
-    if(avg>22){score+=20;found.push([1,'В среднем '+avg.toFixed(0)+' слов в предложении']);}
-    if(uniq<0.45){score+=15;found.push([2,'Уникальных слов только '+Math.round(uniq*100)+'%']);}
-    if(/конечно,|безусловно,|натурально,/.test(t)){score+=10;found.push([3,'Есть «конечно», «безусловно» и т. п.']);}
-    if(!/\d/.test(t)&&words.length>60){score+=10;found.push([4,'Текст длинный, но в нём нет ни одной цифры']);}
+
+    var words=t.split(/\s+/).filter(Boolean);
+    var sent=t.split(/[.!?]+/).filter(function(s){return s.trim().length>3;});
+    var avg=sent.length?words.length/sent.length:0;
+    var uniq=words.length?new Set(words).size/words.length:1;
+    var hits=CLISHES.filter(function(c){return t.indexOf(c)>-1;});
+
+    var found=[], score=0;
+    function add(i,txt2){ score+=num(RULES[i][1]); found.push([i,txt2]); }
+
+    if(hits.length) add(0,'Клише: '+hits.join(', '));
+    if(avg>22) add(1,'В среднем '+Math.round(avg)+' слов в предложении');
+    if(uniq<0.45) add(2,'Уникальных слов только '+Math.round(uniq*100)+'%');
+    if(/конечно,|безусловно,|натурально,/.test(t)) add(3,'Есть «конечно», «безусловно» и т. п.');
+    if(!/[0-9]/.test(t)&&words.length>60) add(4,'Текст длинный, но в нём нет ни одной цифры');
+
+    score=Math.min(100,num(score));
     var v=score>=55?["Похоже на ИИ","#ff7a59"]:score>=30?["Смешанный стиль","#fbbf24"]:["Похоже на человеческий текст","#4ade80"];
+
     out.style.display='block';
     out.innerHTML='<span class="pill" style="border-color:'+v[1]+';color:'+v[1]+';font-weight:700">'+v[0]+
-      ' · индекс '+Math.min(100,score)+'/100</span>'+
+      ' · индекс '+score+'/100</span>'+
       '<div style="margin-top:14px">'+RULES.map(function(r,i){
         var on=found.some(function(f){return f[0]===i;});
         return '<div class="bar"><div class="lab"><span>'+(on?'⚠ ':'✓ ')+r[0]+
-          ' <i>+'+(on?r[1]:0)+' · '+r[2]+'</i></span></div>'+
+          ' <i>+'+(on?num(r[1]):0)+' · '+r[2]+'</i></span></div>'+
           '<div class="track"><div class="fill" style="width:'+(on?100:8)+'%;'+(on?'':'background:var(--ok)')+'"></div></div></div>';
       }).join('')+'</div>';
+
     var marked=raw;
     hits.forEach(function(c){
       marked=marked.replace(new RegExp(c,'gi'),
@@ -454,7 +469,6 @@ function countUp(root){
 
 <!-- ================= ЖИВОСТЬ ================= -->
 <script>
-/* конфетти */
 window.confetti=function(){
   for(var i=0;i<70;i++){
     var d=document.createElement('i');
@@ -466,7 +480,6 @@ window.confetti=function(){
   }
 };
 
-/* печатающийся заголовок */
 (function(){
   var h=document.getElementById('hero'); if(!h) return;
   var t=h.textContent; h.textContent='';
@@ -477,7 +490,6 @@ window.confetti=function(){
   })();
 })();
 
-/* фон из токенов */
 (function(){
   var c=document.getElementById('fx'); if(!c) return;
   var x=c.getContext('2d'),
@@ -503,7 +515,6 @@ window.confetti=function(){
   })();
 })();
 
-/* появление при прокрутке + прогресс чтения */
 (function(){
   document.querySelectorAll('section .wrap > *, .card, .tool, .tl div').forEach(function(e){e.classList.add('rv');});
   var io=new IntersectionObserver(function(en){
@@ -517,7 +528,6 @@ window.confetti=function(){
   });
 })();
 
-/* чат-ассистент */
 (function(){
   var A=[
    [/галлюцин|ошибк/i,"Галлюцинация — уверенный, связный, иногда полностью выдуманный ответ. Модель хранит не базу фактов, а статистические регулярности языка."],
@@ -550,7 +560,6 @@ window.confetti=function(){
   i.addEventListener('keydown',function(e){if(e.key==='Enter')ask();});
 })();
 
-/* пасхалка: тройной клик по логотипу */
 (function(){
   var n=0, egg=document.getElementById('egg'), t;
   document.getElementById('logo').addEventListener('click',function(){
